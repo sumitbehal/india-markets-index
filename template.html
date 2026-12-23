@@ -23,7 +23,7 @@
 
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.w{max-width:none;margin:0 auto;padding:0 clamp(16px,2.4vw,40px)}
 h1,h2,h3,h4{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.08;margin:0}
 a{color:var(--ink)}
 .up{color:var(--up)}.dn{color:var(--red)}.fl{color:var(--sub)}
@@ -41,10 +41,10 @@ a{color:var(--ink)}
 .mast nav{display:flex;gap:18px;font-size:14px;flex-wrap:wrap;align-items:center}
 .mast nav a{text-decoration:none}.mast nav a:hover{text-decoration:underline}
 .mast nav .x{border:1px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:600}
-.top{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;padding-top:22px;padding-bottom:18px}
-h1{font-size:clamp(40px,5vw,58px);letter-spacing:-.02em}
+.top{display:grid;grid-template-columns:clamp(300px,26vw,460px) minmax(0,1fr);gap:clamp(36px,3vw,56px);padding-top:22px;padding-bottom:18px}
+h1{font-size:clamp(40px,4.3vw,84px);letter-spacing:-.02em;line-height:.98}
 h1 em{font-style:italic}
-.lede{font-size:17px;margin:16px 0 14px;max-width:30ch}
+.lede{font-size:clamp(17px,1.25vw,22px);margin:16px 0 14px;max-width:30ch}
 .chk{margin-top:18px;font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--sub)}
 .chk b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-right:6px}
 .hhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
@@ -62,7 +62,7 @@ h1 em{font-style:italic}
 </div></header>
 <section class="w top">
   <div>
-    <h1>How India is <em>Investing?</em></h1>
+    <h1><span style="white-space:nowrap">How India is</span> <em>Investing?</em></h1>
     <p class="lede">Tracking how money moves through India's markets: stocks, flows, traders, IPOs and the economy.</p>
     <p style="font-size:14px;margin:0">By <a href="https://x.com/sumitkbehal">@sumitkbehal</a></p>
     <p class="chk"><b></b>Checked <span class="asof"></span><br><span id="nch"></span> charts · every one shareable as an image</p>
@@ -94,7 +94,7 @@ button:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid var(-
 .gh h3{font-size:clamp(26px,3vw,34px);font-style:italic}
 .gh h3 small{font:400 15px Inter,sans-serif;font-style:normal;color:var(--sub);margin-left:8px}
 .gh p{margin:0;color:var(--sub);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 22px;margin-top:8px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0 28px;margin-top:8px;border-top:1px solid var(--line)}
 .card{padding:16px 0 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;position:relative}
 .card:hover h4{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .card h4{font-size:20px;padding-right:24px}

@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400;500;600;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fcfbf8,#121110);--ink:light-dark(#1a1a1a,#efece6);--sub:light-dark(#6b6862,#a19d95);--line:light-dark(#e6e2da,#2c2a27);--red:light-dark(#c4501b,#f0844f);--up:light-dark(#2e7d4f,#6cc493);--blue:light-dark(#2f5fa8,#7aa7e8);--soft:light-dark(#f1eee8,#1c1a18)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fcfbf8,#121110);--ink:light-dark(#1a1a1a,#efece6);--sub:light-dark(#6b6862,#a19d95);--line:light-dark(#e6e2da,#2c2a27);--red:light-dark(#c4501b,#f0844f);--up:light-dark(#2e7d4f,#6cc493);--blue:light-dark(#2f5fa8,#7aa7e8);--soft:light-dark(#f1eee8,#1c1a18)}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -526,7 +526,7 @@ function all() { heroDraw(); render(); const h = idOf(location.hash.slice(1)); i
 const go = () => { if (window.Chart) { Chart.defaults.font.family = 'Inter, system-ui, sans-serif'; all(); } else setTimeout(go, 50); };
 go();
 new MutationObserver(() => all()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => all());
+
 }
 </script>
 </body>

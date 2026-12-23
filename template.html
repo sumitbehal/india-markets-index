@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Market Index</title>
+<meta name="description" content="How India is investing: 60 charts on Indian markets, from Nifty and breadth to FII vs DII flows, SIPs, F&amp;O losses, IPOs and the economy. Updated every week.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sumitbehal.github.io/india-markets-index/">
+<meta property="og:title" content="India Market Index: How India is Investing?">
+<meta property="og:description" content="60 charts on Indian markets, updated every week. Every chart shareable as an image.">
+<meta property="og:image" content="https://sumitbehal.github.io/india-markets-index/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@indiamoneylive">
+<meta name="twitter:title" content="India Market Index: How India is Investing?">
+<meta name="twitter:description" content="60 charts on Indian markets, updated every week.">
+<meta name="twitter:image" content="https://sumitbehal.github.io/india-markets-index/assets/og.png">
+<meta name="claude:search" content="An editorial dashboard of Indian markets in 2026 with about 50 charts: Nifty and sector indices, valuation, breadth, heatmaps of monthly and sector returns, FII and DII flows, SIPs and demat accounts, F&O losses and STT, IPO performance after listing, the rupee, gold, rates and UPI. Each chart opens full size with an explanation and can be posted to X or copied as an image in one click.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400;500;600;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fcfbf8,#121110);--ink:light-dark(#1a1a1a,#efece6);--sub:light-dark(#6b6862,#a19d95);--line:light-dark(#e6e2da,#2c2a27);--red:light-dark(#c4501b,#f0844f);--up:light-dark(#2e7d4f,#6cc493);--blue:light-dark(#2f5fa8,#7aa7e8);--soft:light-dark(#f1eee8,#1c1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+a{color:var(--ink)}
+.up{color:var(--up)}.dn{color:var(--red)}.fl{color:var(--sub)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{border-bottom:2px solid var(--ink)}
+.mast .w{display:flex;align-items:center;gap:20px;padding-top:16px;padding-bottom:12px;flex-wrap:wrap}
+.brand{font-family:Newsreader,Georgia,serif;font-size:clamp(24px,3vw,32px);font-weight:600;margin-right:auto;text-decoration:none}
+.brand i{color:var(--red);font-weight:500}
+.mast nav{display:flex;gap:18px;font-size:14px;flex-wrap:wrap;align-items:center}
+.mast nav a{text-decoration:none}.mast nav a:hover{text-decoration:underline}
+.mast nav .x{border:1px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:600}
+.top{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;padding-top:22px;padding-bottom:18px}
+h1{font-size:clamp(40px,5vw,58px);letter-spacing:-.02em}
+h1 em{font-style:italic}
+.lede{font-size:17px;margin:16px 0 14px;max-width:30ch}
+.chk{margin-top:18px;font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--sub)}
+.chk b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-right:6px}
+.hhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.hhead h2{font:600 15px Inter,sans-serif}
+.hhead span{font-size:14px;color:var(--sub)}
+.hr{display:flex;gap:2px;margin-left:auto}
+.hr button{font:500 14px Inter,sans-serif;color:var(--sub);background:none;border:0;padding:0 8px;height:36px;cursor:pointer}
+.hr button.on{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.hw{height:min(44vh,360px);position:relative;margin-top:4px}
+@media(max-width:860px){.top{grid-template-columns:1fr;gap:14px}.lede{max-width:none}}
+</style>
+<header class="mast"><div class="w">
+  <a class="brand" href="#">India Market Index</a>
+  <nav><a href="#about">Methodology</a><a href="#about">Sources</a><a class="x" id="sharepage" target="_blank" rel="noopener" href="#">Share on X</a></nav>
+</div></header>
+<section class="w top">
+  <div>
+    <h1>How India is <em>Investing?</em></h1>
+    <p class="lede">Tracking how money moves through India's markets: stocks, flows, traders, IPOs and the economy.</p>
+    <p style="font-size:14px;margin:0">By <a href="https://x.com/sumitkbehal">@sumitkbehal</a></p>
+    <p class="chk"><b></b>Checked <span class="asof"></span><br><span id="nch"></span> charts · every one shareable as an image</p>
+  </div>
+  <div>
+    <div class="hhead"><h2>Nifty 50</h2><span id="hp">weekly close</span><div class="hr" id="hr"></div></div>
+    <div class="hw"><canvas id="hero" aria-label="Nifty 50 weekly chart"></canvas></div>
+  </div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;gap:16px;align-items:center;min-height:52px}
+.tabs{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.tabs button{flex:none;font:500 15px Inter,sans-serif;color:var(--sub);background:none;border:0;border-bottom:2px solid transparent;padding:0 2px;height:50px;cursor:pointer}
+.tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.tabs sup{font-size:11px;margin-left:3px;vertical-align:4px}
+button:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.srch{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:0 10px;height:36px}
+.srch input{font:16px Inter,sans-serif;border:0;background:transparent;color:var(--ink);width:120px;outline:0}
+.srch kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--sub)}
+@media(max-width:600px){.srch input{width:64px}.srch kbd{display:none}}
+</style>
+<nav class="bar" aria-label="Sections"><div class="w"><div class="tabs" id="tabs"></div><label class="srch"><span aria-hidden="true">⌕</span><input id="q" placeholder="Search" aria-label="Search charts"><kbd>/</kbd></label></div></nav>
+
+<style>
+.grp{margin-top:30px;scroll-margin-top:64px}
+.gh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;padding-top:6px}
+.gh h3{font-size:clamp(26px,3vw,34px);font-style:italic}
+.gh h3 small{font:400 15px Inter,sans-serif;font-style:normal;color:var(--sub);margin-left:8px}
+.gh p{margin:0;color:var(--sub);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 22px;margin-top:8px;border-top:1px solid var(--line)}
+.card{padding:16px 0 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;position:relative}
+.card:hover h4{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.card h4{font-size:20px;padding-right:24px}
+.card .go{position:absolute;top:18px;right:0;color:var(--sub);font-size:15px}
+.card .s{font-size:13px;color:var(--sub);margin:3px 0 8px;line-height:1.35}
+.card .r{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.card .v{font-family:Newsreader,Georgia,serif;font-size:30px;line-height:1.1}
+.card .c{font-size:13px;font-weight:600}
+.card .d{font-size:13px;color:var(--sub);margin-left:auto}
+.lg{display:flex;gap:12px;font-size:12px;color:var(--sub);margin-top:4px;flex-wrap:wrap}
+.lg i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:3px}
+.cv{height:132px;position:relative;margin-top:6px}
+.tk{font-size:13px;margin-top:8px;line-height:1.4}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:var(--sub)}
+.cf .xpost{font:600 12px Inter,sans-serif;background:none;border:0;color:var(--sub);padding:8px 0;white-space:nowrap;flex:none;cursor:pointer}
+.cf .xpost:hover{color:var(--ink);text-decoration:underline}
+.cf a:hover{color:var(--ink)}
+@media(max-width:600px){.gh{grid-template-columns:1fr}}
+</style>
+<main class="w" id="groups"></main>
+
+<style>
+.blk{margin-top:26px}
+.blk h4{font-size:22px}
+.blk>p{font-size:14px;color:var(--sub);margin:4px 0 10px}
+.hm{border-collapse:collapse;font-size:12px;width:100%;min-width:640px}
+.hm th{font-weight:500;color:var(--sub);padding:4px;text-align:center}
+.hm th:first-child{text-align:left}
+.hm td{padding:0;text-align:center;height:28px;border:2px solid var(--bg);font-variant-numeric:tabular-nums}
+.hm td:first-child{text-align:left;padding-right:8px;white-space:nowrap;font-weight:500}
+.rows{display:grid;gap:6px;margin-top:10px}
+.rw{display:grid;grid-template-columns:190px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:13px}
+.rw .t{height:16px;position:relative;background:var(--soft)}
+.rw .t i{position:absolute;top:0;bottom:0;display:block}
+.rw .t .z{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink)}
+.rw b{text-align:right;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.mvm{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px}
+.mw{height:min(46vh,360px);position:relative}
+.end{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0}
+.end i{width:12px;height:12px;border-radius:2px;display:block;transform:translateY(1px)}
+.end b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px}
+.end span{font-size:14px}
+@media(max-width:900px){.two,.mvm{grid-template-columns:1fr}}
+@media(max-width:420px){.rw{grid-template-columns:120px minmax(0,1fr) 50px}}
+</style>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:6px;padding:0;background:var(--bg);color:var(--ink);width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.mb{padding:20px 24px 24px;overflow:auto;max-height:calc(100dvh - 32px)}
+.mh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.mh h2{font-size:clamp(26px,3vw,34px)}
+.mh button{font:500 22px Inter,sans-serif;width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+.ms{font-size:14px;color:var(--sub);margin:10px 0 0}
+.mr{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:8px}
+.mr .v{font-family:Newsreader,Georgia,serif;font-size:40px}
+.mr .c{font-weight:600;font-size:14px}
+.mr .d{margin-left:auto;color:var(--sub);font-size:14px}
+.mc{height:min(46vh,380px);position:relative;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}
+.stats div{padding:10px 10px 10px 0}.stats div+div{padding-left:12px;border-left:1px solid var(--line)}
+.stats span{display:block;font-size:12px;color:var(--sub)}.stats b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:20px}
+.mt{font-size:16px;margin:14px 0 0;max-width:70ch}
+.mn{font-size:14px;color:var(--sub);margin:8px 0 0;max-width:70ch}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.share a,.share button{border:1px solid var(--line);color:var(--ink);background:transparent;font:600 14px Inter,sans-serif;height:44px;padding:0 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.share .p{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.share button{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.share small{color:var(--sub);font-size:13px}
+.img{margin-top:14px}
+dialog.so .mc,dialog.so .stats,dialog.so .mt,dialog.so .mn,dialog.so #mlg,dialog.so #mrow,dialog.so #msub{display:none}
+dialog.so .share{border-top:0;margin-top:12px;padding-top:0}.img img{width:100%;border:1px solid var(--line);border-radius:4px;display:block}
+.src{font-size:13px;color:var(--sub);margin-top:12px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){padding-left:0;border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.mb{padding:16px}}
+</style>
+<dialog id="dlg" aria-labelledby="mt"><div class="mb">
+  <div class="mh"><h2 id="mt"></h2><button id="mx" aria-label="Close">×</button></div>
+  <p class="ms" id="msub"></p>
+  <div class="mr" id="mrow"></div>
+  <div class="lg" id="mlg"></div>
+  <div class="mc"><canvas id="mcv"></canvas></div>
+  <div class="stats" id="mstats"></div>
+  <p class="mt" id="mtext"></p>
+  <p class="mn" id="mnote"></p>
+  <div class="share"><button class="p" id="mimg">Copy image</button><a id="mpost" target="_blank" rel="noopener" href="https://x.com/compose/post">Open X</a><button id="mcopy">Copy link</button><small id="mok"></small></div>
+  <div class="img" id="mimgbox" hidden><img id="mimgel" alt=""><p class="src">If copying is blocked, right-click or long-press the image to copy or save it.</p></div>
+  <p class="src" id="msrc"></p>
+</div></dialog>
+
+<style>
+footer{margin-top:52px;border-top:2px solid var(--ink)}
+footer .w{padding-top:22px;padding-bottom:44px}
+footer h3{font-size:30px;font-style:italic}
+.meth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;margin-top:12px;font-size:14px;line-height:1.6}
+.meth p{margin:0 0 10px}
+.srcs{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.srcs td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.srcs td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:800px){.meth{grid-template-columns:1fr}}
+</style>
+<footer id="about"><div class="w">
+  <h3>Methodology &amp; sources</h3>
+  <div class="meth">
+    <div>
+      <p><b>What this is.</b> About 50 charts on how money moves through Indian markets, grouped into stocks, investors and flows, traders and tax, IPOs, and the economy. Every number is either pulled from the source listed or calculated from it. Data is checked to <span class="asof"></span>.</p>
+      <p><b>Calculated series.</b> Breadth, 52-week highs and lows, sector returns and the stock distribution use daily closes of today's Nifty 500 members. Stocks that left the index are missing, so these lean slightly positive (survivorship bias). Drawdown, rolling returns and volatility use daily Nifty 50 closes. Nifty in dollars, in gold and versus the S&P 500 convert at month-end USD/INR.</p>
+      <p><b>IPO study.</b> All 423 mainboard IPOs listed on NSE since Dec 2021. Returns run from the issue price to the 3, 6 and 12-month closes and to 15 Dec 2026, adjusted for splits and bonuses.</p>
+      <p><b>Caveats.</b> FII/DII yearly figures before FY25 are rounded from exchange-reported totals. CPI moved to a new 2024 base in 2026, so only recent readings are shown. GST from FY25 excludes cess. Charts show what happened, not why. Nothing here is investment advice.</p>
+    </div>
+    <div>
+      <table class="srcs"><tbody>
+        <tr><td>Indices, FX, gold, oil</td><td>NSE and BSE indices, USD/INR, COMEX gold and Brent via Yahoo Finance</td></tr>
+        <tr><td>Valuation</td><td><a href="https://www.niftyindices.com/reports/historical-data">niftyindices.com</a> P/E history</td></tr>
+        <tr><td>FPI flows</td><td><a href="https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=5">NSDL FPI reports</a></td></tr>
+        <tr><td>Mutual funds</td><td><a href="https://www.amfiindia.com/">AMFI</a> monthly data</td></tr>
+        <tr><td>Investors</td><td>SEBI bulletin, NSDL, CDSL, NSE active clients</td></tr>
+        <tr><td>F&amp;O</td><td><a href="https://www.sebi.gov.in/">SEBI</a> studies of individual traders</td></tr>
+        <tr><td>Taxes</td><td><a href="https://www.incometaxindia.gov.in/">CBDT</a> collections, GSTN releases</td></tr>
+        <tr><td>Rates, prices</td><td>RBI policy, <a href="https://fred.stlouisfed.org/series/INDIRLTLT01STM">OECD via FRED</a>, <a href="https://www.mospi.gov.in/">MoSPI</a> CPI</td></tr>
+        <tr><td>UPI</td><td><a href="https://www.npci.org.in/product/upi/product-statistics">NPCI</a> product statistics</td></tr>
+      </tbody></table>
+      <p style="margin-top:14px;color:var(--sub)">Built by <a href="https://x.com/sumitkbehal">@sumitkbehal</a>. Spot an error? Reply on X.</p>
+    </div>
+  </div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+{
+const PAGE = 'https://sumitbehal.github.io/india-markets-index/';
+const D = JSON.parse(document.getElementById('data').textContent);
+const ASOF = D.asof || '2026-12-22', MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtD = d => `${+d.slice(8, 10)} ${MN[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`, ASOF_TXT = fmtD(ASOF);
+document.querySelectorAll('.asof').forEach(e => e.textContent = ASOF_TXT);
+const S = D.series, byId = Object.fromEntries(S.map(s => [s.id, s]));
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
+const css = n => { probe.style.color = `var(${n})`; return getComputedStyle(probe).color; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IN = (x, d = 0) => x.toLocaleString('en-IN', {maximumFractionDigits: d, minimumFractionDigits: d});
+const GROUPS = {
+  'Stocks': 'Indices, valuation, breadth and returns, plus heatmaps of every month and sector.',
+  'Investors & flows': 'Who is putting money in: retail investors, mutual funds, and foreign vs domestic institutions.',
+  'Traders & tax': 'How F&O traders fared, and what the government collects on every trade.',
+  'IPOs': 'All 423 mainboard IPOs since late 2021, from listing day to today.',
+  'Economy': 'The rupee, gold, oil, rates, inflation and UPI.',
+  'US markets': 'The two big US indices, and the five companies worth the most.'
+};
+const groups = Object.keys(GROUPS);
+document.getElementById('nch').textContent = S.length + 3;
+
+/* ---------- formatting ---------- */
+function fmt(s, v) {
+  const a = Math.abs(v), neg = v < 0 ? '−' : '';
+  switch (s.fmt) {
+    case 'pct': return neg + a.toFixed(1) + '%';
+    case 'pct2': return neg + a.toFixed(2) + '%';
+    case 'x': return v.toFixed(1) + '×';
+    case 'dec': return a < 10 ? v.toFixed(2) : v.toFixed(1);
+    case 'int': return neg + IN(a);
+    case 'usd': return '$' + v.toFixed(1);
+    case 'usdT': return '$' + (v / 1000).toFixed(2) + 'T';
+    case 'inrB': return '₹' + (v / 1000).toFixed(2) + 'L Cr';
+    case 'cr': return v.toFixed(2) + ' Cr';
+    case 'bn': return v.toFixed(1) + ' bn';
+    case 'lcr': return '₹' + v.toFixed(2) + 'L Cr';
+    case 'inr0': return '₹' + IN(v);
+    case 'inr': return a >= 1e5 ? neg + '₹' + (a / 1e5).toFixed(2) + 'L Cr' : neg + '₹' + IN(a) + ' Cr';
+    default: return IN(v, a < 100 ? 1 : 0);
+  }
+}
+const short = (s, v) => { const a = Math.abs(v); if (s.fmt === 'inr') return a >= 1e5 ? (v / 1e5).toFixed(1) + 'L' : a >= 1000 ? (v / 1000).toFixed(0) + 'k' : v; if (a >= 1000) return (v / 1000).toFixed(a >= 1e4 ? 0 : 1) + 'k'; return +v.toFixed(2); };
+const mon = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', {month: 'short', year: 'numeric'});
+const monS = d => mon(d).replace(/^(\w{3}) \d{2}(\d{2})$/, '$1-$2');
+const fy = d => { const y = +d.slice(0, 4), m = +d.slice(5, 7), f = 'FY' + String(m <= 3 ? y : y + 1).slice(2); return d.slice(5) === '03-31' ? f : f + ' YTD'; };
+const calY = s => s.id.startsWith('ipo') || s.id.startsWith('mcap');
+const lbl = (s, d) => s.freq === 'yearly' ? (calY(s) ? (d.slice(0, 4) === ASOF.slice(0, 4) ? d.slice(0, 4) + ' YTD' : d.slice(0, 4)) : fy(d)) : mon(d);
+const lblS = (s, d) => s.freq === 'yearly' ? lbl(s, d) : monS(d);
+const isRate = s => ['pct', 'pct2', 'x'].includes(s.fmt) || s.id === 'vix';
+const LEVEL = new Set(['num', 'inr', 'inr0', 'lcr', 'cr', 'bn', 'int', 'usd']);
+function change(s) {
+  const p = s.points; if (p.length < 2 || ['fpi_2026', 'sip_stop', 'sip_churn'].includes(s.id)) return null;
+  const last = p[p.length - 1]; let prev = null;
+  if (s.freq === 'yearly') prev = p[p.length - 2];
+  else { const t = new Date(last[0]); t.setFullYear(t.getFullYear() - 1); let best = null, bd = 1e18; for (const q of p.slice(0, -1)) { const dd = Math.abs(new Date(q[0]) - t); if (dd < bd) { bd = dd; best = q } } if (bd < 864e5 * 75) prev = best; }
+  if (!prev) return null;
+  const vs = ' vs ' + lblS(s, prev[0]);
+  if (isRate(s) || prev[1] <= 0 || ['hilo', 'drawdown', 'ret1y', 'ret5y', 'fpi_fy', 'fii_vs_dii'].includes(s.id)) { const d = last[1] - prev[1]; const u = ['pct', 'pct2'].includes(s.fmt) ? ' pts' : ''; return {t: (d >= 0 ? '+' : '−') + (['pct', 'pct2', 'x', 'dec'].includes(s.fmt) ? Math.abs(d).toFixed(s.fmt === 'pct2' ? 2 : 1) : short(s, Math.abs(d))) + u + vs, d}; }
+  const d = (last[1] / prev[1] - 1) * 100; return {t: (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1) + '%' + vs, d};
+}
+const goodDown = new Set(['sip_stop', 'vix', 'fo_loss_share', 'fo_losses', 'usdinr', 'cpi', 'vol1y', 'brent', 'ipo_below_1y', 'ipo_below_now', 'rates']);
+const cls = (s, c) => !c || Math.abs(c.d) < 1e-9 ? 'fl' : ((c.d > 0) !== goodDown.has(s.id) ? 'up' : 'dn');
+
+/* ---------- auto takeaway per card ---------- */
+function takeaway(s) {
+  const p = s.points; if (p.length < 3 || s.kind === 'rank') return s.note || '';
+  const last = p[p.length - 1], first = p[0];
+  const hi = p.reduce((a, b) => b[1] > a[1] ? b : a), lo = p.reduce((a, b) => b[1] < a[1] ? b : a);
+  let t = '';
+  if (s.multi) { const [a, b] = s.multi; t = `${a[0]} ${fmt(s, a[1].at(-1)[1])}, ${b[0]} ${fmt(s, b[1].at(-1)[1])}.`; }
+  else if (LEVEL.has(s.fmt) && first[1] > 0 && last[1] > 0 && s.kind !== 'bar') {
+    const mult = last[1] / first[1];
+    if (hi === last) t = `At a record high in this data, ${mult.toFixed(1)}× since ${lblS(s, first[0])}.`;
+    else { const off = (1 - last[1] / hi[1]) * 100; t = off < 1 ? `Near its peak of ${fmt(s, hi[1])} (${lblS(s, hi[0])}).` : `${off.toFixed(0)}% below its ${lblS(s, hi[0])} peak of ${fmt(s, hi[1])}.`; }
+  } else if (s.kind === 'bar' && s.freq === 'yearly') {
+    t = hi === last ? `The highest of the ${p.length} years shown.` : `Peak was ${fmt(s, hi[1])} in ${lbl(s, hi[0])}.`;
+  } else {
+    t = `Range: ${fmt(s, lo[1])} (${lblS(s, lo[0])}) to ${fmt(s, hi[1])} (${lblS(s, hi[0])}).`;
+  }
+  return s.note ? t + ' ' + s.note : t;
+}
+
+/* ---------- events on time charts ---------- */
+const yf = d => { const t = new Date(d + 'T00:00:00'); const y = t.getFullYear(); return y + (t - new Date(y, 0, 1)) / (new Date(y + 1, 0, 1) - new Date(y, 0, 1)); };
+const EV = [['2020-03-24', 'COVID lockdown'], ['2024-11-20', 'SEBI F&O curbs'], ['2026-03-02', 'Middle East war']];
+const evPlugin = {id: 'ev', afterDatasetsDraw(c, a, o) {
+  if (!o || !o.on) return; const x = c.scales.x, ar = c.chartArea, g = c.ctx; if (!x || x.type !== 'linear') return;
+  g.save(); g.font = `${o.fs || (o.big ? 12 : 10)}px Inter, sans-serif`; g.fillStyle = o.sub; g.strokeStyle = o.sub; g.setLineDash([3, 3]); g.lineWidth = 1;
+  let lastRight = -1e9;
+  for (const [d, n] of EV) { const v = yf(d); if (v < x.min || v > x.max) continue; const px = x.getPixelForValue(v);
+    g.beginPath(); g.moveTo(px, ar.top + (o.fs ? o.fs * 1.4 : (o.big ? 16 : 12))); g.lineTo(px, ar.bottom); g.stroke();
+    const w = g.measureText(n).width, lx = Math.min(Math.max(px - w / 2, ar.left), ar.right - w), y0 = ar.top + (o.big ? 10 : 8);
+    if (lx > lastRight + 4) { g.fillText(n, lx, y0); lastRight = lx + w; } else if (o.big) { g.fillText(n, Math.min(px + 4, ar.right - w), y0 + (o.fs || 14)); } }
+  g.restore(); }};
+const yearTicks = a => { const lo = Math.ceil(a.min), hi = Math.floor(a.max), st = (a.chart.width < 520 && hi - lo > 6) || (hi - lo > 9 && a.chart.width < 400) ? 2 : 1; a.ticks = []; for (let v = hi; v >= lo; v -= st) a.ticks.unshift({value: v}); };
+
+/* ---------- charts ---------- */
+let RANGE = '5Y';
+const charts = [];
+function cut(p, s) {
+  if (RANGE === 'All' || s.freq === 'yearly') return p;
+  const f = new Date(ASOF); f.setFullYear(f.getFullYear() - parseInt(RANGE));
+  const k = f.toISOString().slice(0, 10), o = p.filter(x => x[0] >= k); return o.length >= 2 ? o : p.slice(-2);
+}
+const COLS = () => [css('--ink'), css('--red'), css('--blue'), '#c79a2e'];
+function makeChart(cv, s, big = false, opts = {}) {
+  const ink = css('--ink'), red = css('--red'), sub = css('--sub'), line = css('--line'), bg = css('--bg');
+  const fs = opts.fs || (big ? 13 : 11);
+  const series = s.multi ? s.multi : [[s.title, s.points]];
+  const tip = {displayColors: !!s.multi, backgroundColor: ink, titleColor: bg, bodyColor: bg};
+  if (s.kind === 'rank') {
+    const R = s.rank, valPlugin = {id: 'vals', afterDatasetsDraw(c) { const g = c.ctx, m = c.getDatasetMeta(0); g.save(); g.font = `600 ${fs + 1}px Inter, sans-serif`; g.fillStyle = ink; g.textBaseline = 'middle';
+      m.data.forEach((b, i) => g.fillText(fmt(s, R[i][1]), b.x + 8, b.y)); g.restore(); }};
+    return new Chart(cv, {type: 'bar', plugins: [valPlugin], data: {labels: R.map(r => r[0]), datasets: [{data: R.map(r => r[1]), backgroundColor: R.map((r, i) => i === 0 ? red : ink), borderRadius: 3, barPercentage: .78, categoryPercentage: .9}]},
+      options: {indexAxis: 'y', maintainAspectRatio: false, animation: false, devicePixelRatio: opts.dpr, layout: {padding: {right: big ? 200 : 84}},
+        plugins: {legend: {display: false}, tooltip: {displayColors: false, backgroundColor: ink, titleColor: bg, bodyColor: bg, callbacks: {label: i => ' ' + fmt(s, i.raw)}}},
+        scales: {x: {display: false, beginAtZero: true}, y: {grid: {display: false}, border: {display: false}, ticks: {color: ink, font: {family: 'Inter', size: fs + 1, weight: 500}}}}}});
+  }
+  if (s.kind === 'bar') {
+    const labels = [...new Set(series.flatMap(x => (opts.all ? x[1] : cut(x[1], s)).map(p => p[0])))].sort();
+    const multiYear = s.freq !== 'yearly' && labels[0].slice(0, 4) !== labels.at(-1).slice(0, 4);
+    const ds = series.map(([name, pts], j) => { const m = Object.fromEntries(pts); const data = labels.map(l => m[l] ?? null);
+      return {label: name, data, backgroundColor: s.multi ? COLS()[j] : data.map((v, i) => v < 0 ? red : (i === data.length - 1 ? ink : sub)), borderRadius: 3, maxBarThickness: big ? 60 : 34, categoryPercentage: .85, barPercentage: .9}; });
+    return new Chart(cv, {type: 'bar', data: {labels, datasets: ds}, options: {maintainAspectRatio: false, animation: false, devicePixelRatio: opts.dpr, interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {display: false}, tooltip: {...tip, callbacks: {title: i => lbl(s, i[0].label), label: i => ' ' + (s.multi ? i.dataset.label + ': ' : '') + fmt(s, i.raw)}}},
+      scales: {x: {grid: {display: false}, border: {color: line}, ticks: {color: sub, maxRotation: 0, autoSkip: !multiYear, font: {family: 'Inter', size: fs}, callback: function (v) { const l = this.getLabelForValue(v); if (s.freq === 'yearly') return lbl(s, l).replace(' YTD', '*'); if (!multiYear) return mon(l).slice(0, 3); const y = +l.slice(0, 4), span = +labels.at(-1).slice(0, 4) - +labels[0].slice(0, 4); return l.slice(5, 7) === '01' && (span < 7 || y % 2 === 0) ? y : ''; }}},
+        y: {grid: {color: line}, border: {display: false}, beginAtZero: true, ticks: {color: sub, maxTicksLimit: big ? 6 : 4, font: {family: 'Inter', size: fs}, callback: v => short(s, v)}}}}});
+  }
+  const sets = series.map(([name, pts], j) => { const q = opts.all ? pts : cut(pts, s); return {label: name, data: q.map(([d, v]) => ({x: yf(d), y: v, d})), borderColor: s.multi ? COLS()[j] : ink, borderWidth: opts.lw || 2,
+    backgroundColor: s.kind === 'area_neg' ? red.replace('rgb(', 'rgba(').replace(')', ', .15)') : 'transparent', fill: s.kind === 'area_neg' ? 'origin' : false,
+    stepped: s.kind === 'step' || (s.multi && name === 'Repo rate') ? 'before' : false, tension: s.kind === 'step' ? 0 : .15,
+    pointRadius: c => (c.dataIndex === q.length - 1 || q.length < 14) ? (opts.lw ? 5 : 3) : 0, pointBackgroundColor: c => c.dataIndex === q.length - 1 && !s.multi ? red : (s.multi ? COLS()[j] : ink), pointBorderWidth: 0}; });
+  const xs = sets.flatMap(d => d.data.map(p => p.x)); const x0 = big ? Math.floor(Math.min(...xs)) : Math.min(...xs), x1 = Math.max(...xs) + .02;
+  return new Chart(cv, {type: 'line', plugins: [evPlugin], data: {datasets: sets}, options: {maintainAspectRatio: false, animation: false, devicePixelRatio: opts.dpr, layout: {padding: {top: 6, right: opts.pr || 0}}, interaction: {mode: 'nearest', axis: 'x', intersect: false},
+    plugins: {ev: {on: true, big, sub, fs: opts.fs && opts.fs > 14 ? 18 : 0}, legend: {display: false}, tooltip: {...tip, callbacks: {title: i => mon(i[0].raw.d), label: i => ' ' + (s.multi ? i.dataset.label + ': ' : '') + fmt(s, i.raw.y)}}},
+    scales: {x: {type: 'linear', min: x0, max: Math.max(x1, x0 + 1), afterBuildTicks: yearTicks, grid: {display: false}, border: {color: line}, ticks: {color: sub, maxRotation: 0, font: {family: 'Inter', size: fs}, callback: v => Number.isInteger(v) ? v : ''}},
+      y: {grid: {color: line}, border: {display: false}, ticks: {color: sub, maxTicksLimit: big ? 6 : 4, font: {family: 'Inter', size: fs}, callback: v => short(s, v)}}}}});
+}
+const legend = s => s.multi ? `<div class="lg">${s.multi.map((m, j) => `<span><i style="background:${COLS()[j]}"></i>${esc(m[0])}</span>`).join('')}</div>` : '';
+
+/* ---------- hero ---------- */
+let HR = '5Y';
+function heroDraw() {
+  const W = D.nifty_weekly, dd = byId.drawdown.points.at(-1)[1], y1 = byId.ret1y.points.at(-1)[1], lastv = W.at(-1)[1];
+  document.getElementById('hp').textContent = `${IN(lastv)} · ${y1 < 0 ? '−' : '+'}${Math.abs(y1).toFixed(1)}% in a year · ${Math.abs(dd).toFixed(1)}% below its high`;
+  document.getElementById('hr').innerHTML = ['1Y', '3Y', '5Y', 'All'].map(x => `<button data-h="${x}" class="${HR === x ? 'on' : ''}" aria-pressed="${HR === x}">${x}</button>`).join('');
+  let pts = W; if (HR !== 'All') { const f = new Date(ASOF); f.setFullYear(f.getFullYear() - parseInt(HR)); const k = f.toISOString().slice(0, 10); pts = W.filter(p => p[0] >= k); }
+  const data = pts.map(([d, v]) => ({x: yf(d), y: v, d})), ink = css('--ink'), red = css('--red'), sub = css('--sub'), line = css('--line');
+  if (window._hc) window._hc.destroy();
+  window._hc = new Chart(document.getElementById('hero'), {type: 'line', plugins: [evPlugin],
+    data: {datasets: [{data, borderColor: ink, borderWidth: 2, pointRadius: c => c.dataIndex === data.length - 1 ? 4 : 0, pointBackgroundColor: red, pointBorderWidth: 0, tension: .1}]},
+    options: {maintainAspectRatio: false, animation: false, layout: {padding: {top: 8}}, interaction: {mode: 'nearest', axis: 'x', intersect: false},
+      plugins: {ev: {on: true, big: true, sub}, legend: {display: false}, tooltip: {displayColors: false, backgroundColor: ink, titleColor: css('--bg'), bodyColor: css('--bg'), callbacks: {title: i => 'Week of ' + new Date(i[0].raw.d + 'T00:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}), label: i => IN(i.raw.y)}}},
+      scales: {x: {type: 'linear', min: data[0].x, max: data.at(-1).x + .02, afterBuildTicks: yearTicks, grid: {display: false}, border: {color: ink}, ticks: {color: sub, maxRotation: 0, font: {family: 'Inter', size: 12}, callback: v => Number.isInteger(v) ? v : ''}},
+        y: {position: 'right', grid: {color: line}, border: {display: false}, ticks: {color: sub, maxTicksLimit: 6, font: {family: 'Inter', size: 12}, callback: v => (v / 1000) + 'k'}}}}});
+}
+document.getElementById('hr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { HR = b.dataset.h; RANGE = HR === '1Y' ? '3Y' : HR; heroDraw(); render(); } });
+
+/* ---------- sharing ---------- */
+const hashOf = id => id.replace(/_/g, '-'), idOf = h => h.replace(/-/g, '_');
+const linkOf = id => PAGE + '#' + hashOf(id);
+function tweetText(s) {
+  const last = s.points.at(-1), c = change(s);
+  const head = s.multi ? `${s.title}: ${s.multi.map(m => `${m[0]} ${fmt(s, m[1].at(-1)[1])}`).join(' vs ')}` : `${s.title}: ${fmt(s, last[1])}${c ? ` (${c.t})` : ''}`;
+  let tk = takeaway(s); if (s.multi) tk = s.note || '';
+  return `${head}\n\n${tk}`.trim().slice(0, 220) + `\n\nIndia Market Index by @sumitkbehal`;
+}
+const intent = (text, url) => `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+document.getElementById('sharepage').href = intent(`How India is investing: 50+ charts on Indian markets in 2026: Nifty, breadth, FII vs DII, SIPs, F&O losses, STT, IPOs and UPI.\n\nIndia Market Index by @sumitkbehal`, PAGE);
+
+async function chartImage(s) {
+  const W = 1600, H = 900, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), bg = css('--bg'), ink = css('--ink'), sub = css('--sub'), red = css('--red');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = ink; g.font = '500 58px Newsreader, Georgia, serif'; g.fillText(s.title, 70, 110);
+  g.fillStyle = sub; g.font = '28px Inter, sans-serif'; g.fillText(s.subtitle, 70, 156);
+  const last = s.points.at(-1), c = change(s);
+  g.fillStyle = ink; g.font = '500 76px Newsreader, Georgia, serif'; const vtxt = s.kind === 'rank' && !s.nolead ? `${s.rank[0][0]}  ${fmt(s, last[1])}` : s.multi ? s.multi.map(m => fmt(s, m[1].at(-1)[1])).join('  vs  ') : fmt(s, last[1]); g.fillText(vtxt, 70, 250);
+  const vw = g.measureText(vtxt).width;
+  if (c && !s.multi) { g.fillStyle = cls(s, c) === 'up' ? css('--up') : cls(s, c) === 'dn' ? red : sub; g.font = '600 30px Inter, sans-serif'; g.fillText(c.t, 70 + vw + 24, 248); }
+  if (s.multi) { g.font = '26px Inter, sans-serif'; let x = 70; s.multi.forEach((m, j) => { g.fillStyle = COLS()[j]; g.fillRect(x, 282, 28, 6); g.fillStyle = sub; g.fillText(m[0], x + 38, 292); x += 60 + g.measureText(m[0]).width + 30; }); }
+  const holder = document.createElement('div'); holder.style.cssText = 'position:fixed;left:-9999px;top:0;width:1460px;height:520px'; const ccv = document.createElement('canvas'); holder.appendChild(ccv); document.body.appendChild(holder);
+  const ch = makeChart(ccv, s, true, {all: true, fs: 22, lw: 4, dpr: 1, pr: 10}); ch.update();
+  g.drawImage(ccv, 70, 310, 1460, 520); ch.destroy(); holder.remove();
+  g.fillStyle = ink; g.fillRect(70, 845, W - 140, 2);
+  g.font = '600 26px Inter, sans-serif'; g.fillStyle = ink; g.fillText('India Market Index', 70, 885);
+  const bw = g.measureText('India Market Index').width; g.font = '24px Inter, sans-serif'; g.fillStyle = sub; g.fillText('Source: ' + s.source, 70 + bw + 28, 885);
+  try { await document.fonts.load('900 40px Inter'); } catch (e) {}
+  g.font = '900 40px Inter, Arial Black, sans-serif'; try { g.letterSpacing = '1px'; } catch (e) {}
+  const w1 = 'INDIA MONEY ', w2 = 'LIVE', x2 = W - 70 - g.measureText(w2).width, x1 = x2 - g.measureText(w1).width;
+  g.fillStyle = ink; g.fillText(w1, x1, 890); g.fillStyle = '#ef4a2b'; g.fillText(w2, x2, 890); try { g.letterSpacing = '0px'; } catch (e) {}
+  return cv;
+}
+
+/* ---------- modal ---------- */
+let mchart = null, cur = null;
+function openCard(id, push = true, img = false) {
+  const s = byId[id]; if (!s) return; cur = s;
+  const p = s.points, last = p.at(-1), c = change(s);
+  const hi = p.reduce((a, b) => b[1] > a[1] ? b : a), lo = p.reduce((a, b) => b[1] < a[1] ? b : a);
+  document.getElementById('mt').textContent = s.title;
+  document.getElementById('msub').textContent = s.subtitle;
+  document.getElementById('mrow').innerHTML = `<span class="v">${s.multi ? s.multi.map(m => esc(fmt(s, m[1].at(-1)[1]))).join(' <small style="font-size:20px;color:var(--sub)">vs</small> ') : esc(fmt(s, last[1]))}</span>${c && !s.multi ? `<span class="c ${cls(s, c)}">${esc(c.t)}</span>` : ''}<span class="d">${esc(lbl(s, last[0]))}</span>`;
+  document.getElementById('mlg').innerHTML = s.multi ? legend(s).replace('<div class="lg">', '').replace(/<\/div>$/, '') : '';
+  document.getElementById('mstats').innerHTML = [['Highest', hi], ['Lowest', lo], ['First reading', p[0]], ['Readings', null]].map(([n, q]) => `<div><span>${n}${q ? ' · ' + esc(lbl(s, q[0])) : ''}</span><b>${q ? esc(fmt(s, q[1])) : p.length}</b></div>`).join('');
+  document.getElementById('mstats').style.display = s.kind === 'rank' ? 'none' : '';
+  document.getElementById('mtext').textContent = s.info || '';
+  document.getElementById('mnote').textContent = takeaway(s);
+  document.getElementById('msrc').textContent = 'Source: ' + s.source;
+  document.getElementById('mok').textContent = ''; document.getElementById('mimgbox').hidden = true;
+  const dlg = document.getElementById('dlg'); if (!dlg.open) dlg.showModal();
+  if (mchart) mchart.destroy(); mchart = makeChart(document.getElementById('mcv'), s, true, {all: true});
+  if (push) history.replaceState(null, '', '#' + hashOf(id));
+  dlg.classList.toggle('so', img); if (img) makeImg(false);
+}
+async function makeImg(scroll) {
+  const ok = document.getElementById('mok'); ok.textContent = 'Making image…';
+  try { const cv = await chartImage(cur); document.getElementById('mimgel').src = cv.toDataURL('image/png'); document.getElementById('mimgel').alt = cur.title + ' chart image'; document.getElementById('mimgbox').hidden = false;
+    if (scroll) document.getElementById('mimgbox').scrollIntoView({block: 'nearest'});
+    try { const blob = await new Promise(r => cv.toBlob(r, 'image/png')); await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]); ok.textContent = 'Image copied. Open X and paste.'; }
+    catch (e) { ok.textContent = 'Image ready below. Copy or save it, then post.'; } }
+  catch (e) { ok.textContent = 'Could not make the image here.'; }
+}
+document.getElementById('mimg').onclick = () => makeImg(false);
+document.getElementById('mcopy').onclick = async () => { const ok = document.getElementById('mok'); try { await navigator.clipboard.writeText(linkOf(cur.id)); ok.textContent = 'Link copied.'; } catch (e) { ok.textContent = linkOf(cur.id); } };
+const dlg = document.getElementById('dlg');
+dlg.addEventListener('close', () => { if (mchart) { mchart.destroy(); mchart = null; } if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+document.getElementById('mx').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+addEventListener('hashchange', () => { const id = idOf(location.hash.slice(1)); if (byId[id]) openCard(id, false); });
+
+/* ---------- special blocks ---------- */
+function heatColor(v, max) { const a = Math.min(Math.abs(v) / max, 1) * .85 + .08; const c = v >= 0 ? css('--up') : css('--red'); return c.replace('rgb(', 'rgba(').replace(')', `, ${a.toFixed(2)})`); }
+function heatText(v, max) { return Math.abs(v) / max > .55 ? '#fff' : 'inherit'; }
+function blocksFor(g, part) {
+  if (g === 'Stocks') {
+    const mr = D.heat.nifty_months, yrs = [...new Set(Object.keys(mr).map(k => k.slice(0, 4)))].reverse(), M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const yrRet = y => { let f = 1; for (let m = 1; m <= 12; m++) { const v = mr[`${y}-${String(m).padStart(2, '0')}`]; if (v != null) f *= 1 + v / 100; } return (f - 1) * 100; };
+    const monthly = `<div class="blk"><h4>Nifty 50, every month since 2010</h4><p>Monthly price return. Green up, orange down; darker means bigger.</p><div class="scroll"><table class="hm"><thead><tr><th>Year</th>${M.map(m => `<th>${m}</th>`).join('')}<th>Year</th></tr></thead><tbody>${yrs.map(y => `<tr><td>${y}</td>${M.map((m, i) => { const v = mr[`${y}-${String(i + 1).padStart(2, '0')}`]; return v == null ? '<td></td>' : `<td style="background:${heatColor(v, 10)};color:${heatText(v, 10)}">${v > 0 ? '+' : ''}${v.toFixed(1)}</td>`; }).join('')}<td style="font-weight:600;background:${heatColor(yrRet(y), 30)};color:${heatText(yrRet(y), 30)}">${yrRet(y) > 0 ? '+' : ''}${yrRet(y).toFixed(1)}</td></tr>`).join('')}</tbody></table></div></div>`;
+    const sy = D.heat.sector_years, NM = {nifty: 'Nifty 50', n500: 'Nifty 500', mid150: 'Midcap 150', small250: 'Smallcap 250', bank: 'Bank', psubank: 'PSU Bank', it: 'IT', pharma: 'Pharma', fmcg: 'FMCG', auto: 'Auto', metal: 'Metal', realty: 'Realty', energy: 'Energy', infra: 'Infra', defence: 'Defence*'};
+    const Y = Array.from({length: +ASOF.slice(0, 4) - 2014}, (_, i) => String(2015 + i));
+    const sectors = `<div class="blk"><h4>Which sector won each year</h4><p>Calendar-year price return of NSE indices. ${ASOF.slice(0, 4)} is to ${ASOF_TXT.replace(/ \d{4}$/, '')}. *Defence has no long index history, so it is the median of listed defence stocks (HAL, BEL, BDL, Mazagon Dock, Cochin Shipyard, GRSE, BEML, Data Patterns, Solar Industries and others).</p><div class="scroll"><table class="hm"><thead><tr><th>Index</th>${Y.map(y => `<th>${y === ASOF.slice(0, 4) ? y + '*' : y}</th>`).join('')}</tr></thead><tbody>${Object.keys(NM).map(k => `<tr${k === 'small250' ? ' style="border-bottom:2px solid var(--ink)"' : ''}><td>${NM[k]}</td>${Y.map(y => { const v = sy[k] && sy[k][y]; return v == null ? '<td></td>' : `<td style="background:${heatColor(v, 50)};color:${heatText(v, 50)}">${v > 0 ? '+' : ''}${Math.round(v)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+    const sec = D.sectors, max = Math.max(...sec.sec.map(x => Math.abs(x[1]))), ink = css('--ink'), red = css('--red');
+    const nm = n => n.replace('Automobile and Auto Components', 'Auto').replace('Fast Moving Consumer Goods', 'FMCG').replace('Oil Gas & Consumable Fuels', 'Oil & gas').replace('Information Technology', 'IT');
+    const L = ['Down 40%+', 'Down 20–40%', 'Down 0–20%', 'Up 0–20%', 'Up 20–50%', 'Up 50–100%', 'More than doubled'], bm = Math.max(...sec.buckets);
+    const won = `<div class="blk"><h4>Every Nifty 500 stock in the past year</h4><p>${sec.n - sec.up} of ${sec.n} stocks fell in the year to ${fmtD(sec.asof)}. The median stock is ${sec.median < 0 ? 'down' : 'up'} ${Math.abs(sec.median).toFixed(1)}%. *Defence is a basket of 11 defence stocks that NSE files under Capital Goods.</p><div class="two"><div><b style="font-size:14px">Median return by sector</b><div class="rows">${sec.sec.map(([n, m, c]) => { const w = Math.abs(m) / max * 50, left = m >= 0 ? 50 : 50 - w; return `<div class="rw"><span>${esc(nm(n))} <span style="color:var(--sub)">(${c})</span></span><span class="t"><i style="left:${left}%;width:${w}%;background:${m >= 0 ? ink : red}"></i><span class="z" style="left:50%"></span></span><b class="${m >= 0 ? '' : 'dn'}">${m > 0 ? '+' : m < 0 ? '−' : ''}${Math.abs(m).toFixed(1)}%</b></div>`; }).join('')}</div></div><div><b style="font-size:14px">How many stocks rose or fell</b><div class="rows">${sec.buckets.map((v, i) => `<div class="rw"><span>${L[i]}</span><span class="t"><i style="left:0;width:${v / bm * 100}%;background:${i < 3 ? red : ink}"></i></span><b>${v}</b></div>`).join('')}</div></div></div></div>`;
+    return part === 'heat' ? `<section class="grp"><div class="gh"><h3>Heatmaps</h3><p>Every month of Nifty since 2010, and every sector since 2015.</p></div>${monthly}${sectors}</section>` : won;
+  }
+  if (false) return `<div class="blk"><h4>Money vs market since 2021</h4><p>UPI grew 11× and demat accounts 4.5×, but Nifty didn't double. Each line starts at 1× in early 2021. Log scale.</p><div class="mvm"><div class="mw"><canvas id="mvm" aria-label="Growth multiples since 2021"></canvas></div><div id="mends"></div></div></div>`;
+  return '';
+}
+function mvmDraw() {
+  const el = document.getElementById('mvm'); if (!el) return;
+  const H = [['upi_vol', 'UPI transactions', '--red'], ['demat', 'Demat accounts', '--ink'], ['sip', 'Monthly SIP inflows', '--blue'], ['mf_aum', 'Mutual fund AUM', '#c79a2e'], ['nifty50', 'Nifty 50', '--sub']];
+  const ds = [], ends = [];
+  for (const [id, name, col] of H) { const s = byId[id], pts = s.points.filter(p => p[0] >= (['sip', 'mf_aum'].includes(id) ? '2020-12' : '2021-01')), b = pts[0][1], color = col.startsWith('--') ? css(col) : col;
+    ds.push({label: name, data: pts.map(p => ({x: yf(p[0]), y: p[1] / b, d: p[0]})), borderColor: color, borderWidth: id === 'nifty50' ? 2.5 : 2, pointRadius: 0, tension: .2});
+    ends.push(`<div class="end"><i style="background:${color}"></i><span>${name}</span><b>${(pts.at(-1)[1] / b).toFixed(1)}×</b></div>`); }
+  document.getElementById('mends').innerHTML = ends.join('');
+  const ink = css('--ink'), sub = css('--sub'), line = css('--line');
+  charts.push(new Chart(el, {type: 'line', data: {datasets: ds}, options: {maintainAspectRatio: false, animation: false, interaction: {mode: 'nearest', axis: 'x', intersect: false},
+    plugins: {legend: {display: false}, tooltip: {backgroundColor: ink, titleColor: css('--bg'), bodyColor: css('--bg'), callbacks: {title: i => mon(i[0].raw.d), label: i => ` ${i.dataset.label}: ${i.raw.y.toFixed(2)}×`}}},
+    scales: {x: {type: 'linear', min: 2021, max: 2027, afterBuildTicks: yearTicks, grid: {display: false}, border: {color: ink}, ticks: {color: sub, font: {family: 'Inter', size: 12}, callback: v => String(v)}},
+      y: {type: 'logarithmic', min: .8, grid: {color: line}, border: {display: false}, ticks: {color: sub, font: {family: 'Inter', size: 12}, callback: v => [1, 2, 4, 8].includes(v) ? v + '×' : ''}}}}}));
+}
+
+/* ---------- tabs, search, render ---------- */
+let GROUP = 'All', Q = '';
+function tabs() { document.getElementById('tabs').innerHTML = ['All', ...groups].map(x => { const n = x === 'All' ? S.length : S.filter(s => s.group === x).length; return `<button data-g="${esc(x)}" class="${GROUP === x ? 'on' : ''}" aria-pressed="${GROUP === x}">${esc(x)}<sup>${n}</sup></button>`; }).join(''); }
+document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; GROUP = b.dataset.g; render();
+  const bar = document.querySelector('.bar'), top = document.getElementById('groups').getBoundingClientRect().top + scrollY - bar.offsetHeight - 8;
+  if (scrollY > top || GROUP !== 'All') scrollTo({top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  b.scrollIntoView({block: 'nearest', inline: 'nearest'}); });
+document.getElementById('q').addEventListener('input', e => { Q = e.target.value; render(); });
+addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !dlg.open) { e.preventDefault(); document.getElementById('q').focus(); } });
+function render() {
+  tabs(); charts.forEach(c => c.destroy()); charts.length = 0;
+  const q = Q.trim().toLowerCase(), hit = s => !q || (s.title + ' ' + s.subtitle + ' ' + s.group).toLowerCase().includes(q);
+  const root = document.getElementById('groups');
+  root.innerHTML = groups.filter(g => GROUP === 'All' || g === GROUP).filter(g => S.some(s => s.group === g && hit(s))).map(g => {
+    const list = S.filter(s => s.group === g && hit(s));
+    return `<section class="grp"><div class="gh"><h3>${esc(g)}<small>${list.length}</small></h3><p>${esc(GROUPS[g])}</p></div><div class="grid">${list.map(s => {
+      const last = s.points.at(-1), c = change(s), stat = s.kind === 'stat';
+      const val = s.kind === 'rank' && !s.nolead ? `${esc(fmt(s, last[1]))} <small style="font-size:16px;color:var(--sub)">${esc(s.rank[0][0])}</small>` : s.multi ? s.multi.map(m => esc(fmt(s, m[1].at(-1)[1]))).join(' <small style="font-size:16px;color:var(--sub)">vs</small> ') : esc(fmt(s, last[1]));
+      return `<article class="card" data-id="${esc(s.id)}" tabindex="0" role="button" aria-label="Open ${esc(s.title)}"><span class="go" aria-hidden="true">↗</span><h4>${esc(s.title)}</h4><p class="s">${esc(s.subtitle)}</p>
+        <div class="r"><span class="v">${val}</span>${c && !s.multi ? `<span class="c ${cls(s, c)}">${esc(c.t)}</span>` : ''}<span class="d">${esc(lbl(s, last[0]))}</span></div>${legend(s)}
+        ${stat ? '' : `<div class="cv"${s.kind === 'rank' ? ` style="height:${Math.max(s.rank.length * 32, 110)}px"` : ''}><canvas></canvas></div>`}
+        <div class="cf"><span>${esc(s.source)}</span><button class="xpost" aria-label="Share ${esc(s.title)} on X">Share on X</button></div></article>`;
+    }).join('')}</div>${q ? '' : blocksFor(g)}</section>`;
+  }).join('') + ((GROUP === 'All' || GROUP === 'Stocks') && !q ? blocksFor('Stocks', 'heat') : '') || '<p style="margin-top:30px;color:var(--sub)">No charts match that search.</p>';
+  root.querySelectorAll('.card').forEach(el => { const cv = el.querySelector('canvas'); if (cv) charts.push(makeChart(cv, byId[el.dataset.id])); });
+}
+const root = document.getElementById('groups');
+root.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openCard(c.dataset.id, true, !!e.target.closest('.xpost')); });
+root.addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCard(c.dataset.id); } });
+
+function all() { heroDraw(); render(); const h = idOf(location.hash.slice(1)); if (byId[h]) openCard(h, false); }
+const go = () => { if (window.Chart) { Chart.defaults.font.family = 'Inter, system-ui, sans-serif'; all(); } else setTimeout(go, 50); };
+go();
+new MutationObserver(() => all()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => all());
+}
+</script>
+</body>
+</html>

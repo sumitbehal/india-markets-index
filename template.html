@@ -94,22 +94,28 @@ button:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid var(-
 .gh h3{font-size:clamp(26px,3vw,34px);font-style:italic}
 .gh h3 small{font:400 15px Inter,sans-serif;font-style:normal;color:var(--sub);margin-left:8px}
 .gh p{margin:0;color:var(--sub);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0 28px;margin-top:8px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:8px;border-top:1px solid var(--line)}
+.grid>.card{padding:22px 28px 14px;border-left:1px solid var(--line)}
+.grid>.card:nth-child(3n+1){border-left:0;padding-left:0}
+.grid>.card:nth-child(3n){padding-right:0}
+.grid>.card:nth-child(3n) .go{right:0}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>.card,.grid>.card:nth-child(3n+1),.grid>.card:nth-child(3n){padding:20px 22px 12px;border-left:1px solid var(--line)}.grid>.card:nth-child(2n+1){border-left:0;padding-left:0}.grid>.card:nth-child(2n){padding-right:0}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.grid>.card,.grid>.card:nth-child(n){padding:18px 0 10px;border-left:0}}
 .card{padding:16px 0 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;position:relative}
 .card:hover h4{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.card h4{font-size:20px;padding-right:24px}
-.card .go{position:absolute;top:18px;right:0;color:var(--sub);font-size:15px}
-.card .s{font-size:13px;color:var(--sub);margin:3px 0 8px;line-height:1.35}
+.card h4{font-size:clamp(22px,1.9vw,30px);padding-right:28px;letter-spacing:-.01em}
+.card .go{position:absolute;top:24px;right:28px;color:var(--sub);font-size:15px}
+.card .s{font-size:15px;color:var(--sub);margin:4px 0 10px;line-height:1.35}
 .card .r{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
-.card .v{font-family:Newsreader,Georgia,serif;font-size:30px;line-height:1.1}
-.card .c{font-size:13px;font-weight:600}
-.card .d{font-size:13px;color:var(--sub);margin-left:auto}
+.card .v{font-family:Newsreader,Georgia,serif;font-size:clamp(34px,3vw,48px);line-height:1.05}
+.card .c{font-size:15px;font-weight:600}
+.card .d{font-size:14px;color:var(--sub);margin-left:auto}
 .lg{display:flex;gap:12px;font-size:12px;color:var(--sub);margin-top:4px;flex-wrap:wrap}
 .lg i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:3px}
-.cv{height:132px;position:relative;margin-top:6px}
+.cv{height:clamp(150px,13vw,200px);position:relative;margin-top:10px}
 .tk{font-size:13px;margin-top:8px;line-height:1.4}
-.cf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:var(--sub)}
-.cf .xpost{font:600 12px Inter,sans-serif;background:none;border:0;color:var(--sub);padding:8px 0;white-space:nowrap;flex:none;cursor:pointer}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--sub)}
+.cf .xpost{font:600 13px Inter,sans-serif;background:none;border:0;color:var(--sub);padding:8px 0;white-space:nowrap;flex:none;cursor:pointer}
 .cf .xpost:hover{color:var(--ink);text-decoration:underline}
 .cf a:hover{color:var(--ink)}
 @media(max-width:600px){.gh{grid-template-columns:1fr}}
@@ -333,7 +339,7 @@ function cut(p, s) {
 const COLS = () => [css('--ink'), css('--red'), css('--blue'), '#c79a2e'];
 function makeChart(cv, s, big = false, opts = {}) {
   const ink = css('--ink'), red = css('--red'), sub = css('--sub'), line = css('--line'), bg = css('--bg');
-  const fs = opts.fs || (big ? 13 : 11);
+  const fs = opts.fs || (big ? 13 : 12);
   const series = s.multi ? s.multi : [[s.title, s.points]];
   const tip = {displayColors: !!s.multi, backgroundColor: ink, titleColor: bg, bodyColor: bg};
   if (s.kind === 'rank') {

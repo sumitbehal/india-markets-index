@@ -6,8 +6,8 @@ Live page: https://sumitbehal.github.io/india-markets-index/
 
 ## How it updates
 
-- **Every Saturday 08:31 IST** a GitHub Action (`.github/workflows/weekly.yml`) runs `scripts/fetch_github.py` (NSE indices, P/E and sector returns from niftyindices.com; S&P 500, Nasdaq, rupee and Brent from FRED), then `scripts/weekly.py` merges everything into `data/series.json`, rebuilds `index.html` and deploys to GitHub Pages. If a source fails, last week's values stay and the run summary says what was skipped.
-- **Monthly Claude run** (`claude/RUNBOOK.md`): adds official figures (AMFI SIPs and ETFs, NSDL FPI flows, demat accounts, UPI, CPI, repo rate, SEBI and tax data) and the charts that need Yahoo Finance in a real browser (Sensex, gold, 500-stock breadth and sectors, market-cap clubs, India and US top 5), then pushes. Any push rebuilds and redeploys the page.
+- **Every Saturday 08:31 IST** a GitHub Action (`.github/workflows/weekly.yml`) runs `scripts/fetch_github.py` (Nifty and sector indices, VIX, P/E, drawdown, volatility, returns and the heatmaps, all from niftyindices.com), then `scripts/weekly.py` merges everything into `data/series.json`, rebuilds `index.html` and deploys to GitHub Pages. If a source fails, last week's values stay and the run summary says what was skipped.
+- **Monthly Claude run** (`claude/RUNBOOK.md`): adds official figures (AMFI SIPs and ETFs, NSDL FPI flows, demat accounts, UPI, CPI, repo rate, SEBI and tax data) and the charts that need Yahoo Finance in a real browser (Sensex, US indices, rupee, gold, oil, 500-stock breadth and sectors, market-cap clubs, India and US top 5), then pushes. Any push rebuilds and redeploys the page.
 - Run it by hand: Actions → "Update and deploy" → Run workflow.
 
 ## Files

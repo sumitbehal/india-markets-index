@@ -3,9 +3,9 @@
 Writes the same files the Claude runbook produced:
   run/snap_now.json, run/snap_prev_month.json, run/snap_prev_year.json  NSE index closes + P/E (niftyindices.com)
   run/nifty_daily.json                                                   Nifty 50 daily closes, last 12 months
-  run/yahoo.json                                                         S&P 500, Nasdaq, USD/INR, Brent (from FRED)
-Charts that need Yahoo Finance (Sensex, gold, market caps, 500-stock breadth and sectors, top-5 rankings) are refreshed by the
-monthly Claude run in a real browser (see claude/RUNBOOK.md), because Yahoo does not allow automated requests from cloud servers.
+Everything else (Sensex, US indices, rupee, gold, oil, market caps, 500-stock breadth and sectors, top-5 rankings) comes from
+Yahoo Finance, which does not answer automated requests from cloud servers, so the monthly Claude run refreshes it in a real
+browser (see claude/RUNBOOK.md).
 Any source that fails is skipped (weekly.py keeps last week's values) and noted in run/log.txt.
 """
 import json, os, sys, time, datetime as dt
@@ -129,31 +129,8 @@ def pull_nse():
     log(f"NSE indices to {ds[-1]} ({len(series)} indices)")
 
 
-def pull_fred():
-    """US indices, rupee and Brent from FRED (St. Louis Fed), which publishes them as plain CSV."""
-    S = {"sp500": "SP500", "nasdaq": "NASDAQCOM", "usdinr": "DEXINUS", "brent": "DCOILBRENTEU"}
-    out = {"daily": {}}
-    start = (TODAY - dt.timedelta(days=200)).isoformat()
-    for k, sid in S.items():
-        try:
-            r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": sid, "cosd": start}, headers=UA, timeout=40)
-            m = {}
-            for line in r.text.strip().splitlines()[1:]:
-                d, v = line.split(",")[:2]
-                if v not in ("", "."):
-                    m[d[:7]] = [d, round(float(v), 2)]
-            if m:
-                out["daily"][k] = list(m.values())
-            else:
-                log(f"FRED {sid}: empty")
-        except Exception as e:
-            log(f"FRED {sid}: {e}")
-    save("yahoo.json", out)  # same format weekly.py reads for these prices
-    log(f"FRED: {', '.join(out['daily'])}")
-
-
 if __name__ == "__main__":
-    for name, fn in [("NSE indices", pull_nse), ("FRED", pull_fred)]:
+    for name, fn in [("NSE indices", pull_nse)]:
         try:
             fn()
         except Exception as e:

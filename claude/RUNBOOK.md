@@ -2,8 +2,8 @@
 
 Live page: https://sumitbehal.github.io/india-markets-index/ · Repo: sumitbehal/india-markets-index
 
-GitHub Actions already refreshes the NSE indices, P/E, sector heatmap, Nifty drawdown/volatility, S&P 500, Nasdaq, rupee and Brent every Saturday (`scripts/fetch_github.py`). This monthly run adds what GitHub cannot get:
-- charts that need Yahoo Finance in a real browser (Yahoo does not allow automated requests from cloud servers): Sensex, gold, 500-stock breadth and sector table, market-cap clubs, India and US top 5;
+GitHub Actions already refreshes the NSE indices, VIX, P/E, sector heatmap, Nifty drawdown, volatility and returns every Saturday (`scripts/fetch_github.py`). This monthly run adds what GitHub cannot get:
+- charts that need Yahoo Finance in a real browser (Yahoo does not allow automated requests from cloud servers): Sensex, S&P 500, Nasdaq, rupee, gold, Brent, 500-stock breadth and sector table, market-cap clubs, India and US top 5;
 - official monthly and yearly figures (AMFI, NSDL, NPCI, MoSPI, RBI, SEBI, CBDT).
 
 Never hand-edit `index.html` or delete history in `data/series.json`.
